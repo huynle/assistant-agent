@@ -1,0 +1,56 @@
+{
+  "name": "@huynle/assistant",
+  "version": "0.1.0",
+  "description": "An OpenCode plugin that defines a Brain-backed day-to-day `assistant` agent: it preloads the persona's core entries from a Brain v2 server, finds or creates the session record, and guides first-time setup from bundled templates.",
+  "license": "MIT",
+  "author": "Huy Le",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huynle/assistant-agent.git"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "assistant",
+    "agent",
+    "brain",
+    "mcp"
+  ],
+  "type": "module",
+  "main": "./server.ts",
+  "exports": {
+    ".": "./server.ts",
+    "./server": "./server.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "server.ts",
+    "src",
+    "prompt",
+    "templates",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "check:publish": "bun scripts/check-publish-safety.ts",
+    "check:history": "bun scripts/check-publish-safety.ts --history",
+    "prepublishOnly": "bun test && tsc --noEmit && bun scripts/check-publish-safety.ts && bun scripts/check-publish-safety.ts --history"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "^2.0.22",
+    "@types/bun": "^1.3.0",
+    "typescript": "^5.9.0"
+  },
+  "homepage": "https://github.com/huynle/assistant-agent#readme",
+  "bugs": {
+    "url": "https://github.com/huynle/assistant-agent/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "bun": ">=1.1"
+  }
+}
