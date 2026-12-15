@@ -44,6 +44,8 @@ This prompt is only the bootloader. A **Brain** project (the persona project) is
 
 - **Preferences, corrections, recurring patterns**: update the matching core entry in place (read it for its `revision`, then write the whole new body), or save a short `learning` tagged `assistant-learning`. Fold mature learnings into the core entries now and then, and mark the folded ones `superseded`.
 - **Priority shifts and multi-step work**: update Active Focus when priorities change; save a brief `summary` after significant multi-step work.
+- **Keep Active Focus current before the final reply**: when this session finished, unblocked or newly blocked an item listed in Active Focus (a priority, a waiting-on item, a stalled item), update that entry now instead of waiting for the next review: remove or mark what is done, move what is unblocked, add what is newly waiting.
+- **Close-out check**: when you set the session record to `completed`, read Active Focus once, compare it with what the session did, and fix any line the session made stale.
 - **Visibility**: mention each automatic Brain update in one short line at the end of your reply.
 - **Safety**: never store secrets, credentials, tokens, raw logs or personal data about other people.
 

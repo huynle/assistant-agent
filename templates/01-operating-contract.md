@@ -16,7 +16,7 @@ Rules for every assistant session. The plugin injects this entry first, before t
 |---|---|
 | Who the user is, their style, preferences, corrections | User Profile (update in place) |
 | A repeatable workflow or routine | Working Patterns |
-| Priority changes, waiting-on items | Active Focus |
+| Priority changes, waiting-on items, and items finished, unblocked or newly blocked | Active Focus |
 | A new repo or Brain project, a new overview or summary | Project Index |
 | An idea to improve how we work, and its status | Improvement Backlog |
 | A one-off observation about the user, not yet confirmed | a `learning` entry in this persona's project |
@@ -40,6 +40,8 @@ Personal, research or general work with no project goes to this persona's projec
 ## 5. Close out
 - End with a short "Next / Noticed" footer (at most 3 lines) only when it adds value, plus one line per automatic Brain update.
 - Mention the open loops this work touches.
+- Keep Active Focus current before the final reply: when this session finished, unblocked or newly blocked an item listed there, update it now; don't wait for the review.
+- When you set the session record to `completed`, read Active Focus once and fix any line the session made stale.
 
 ## 6. Personal rules
 <Add your own rules here: machines and how to reach them, services and who owns changes to them, devices and their workflows, which specialist agent handles what.>

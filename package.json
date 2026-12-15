@@ -1,6 +1,6 @@
 {
   "name": "@huynle/assistant",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "An OpenCode plugin that defines a Brain-backed day-to-day `assistant` agent: it preloads the persona's core entries from a Brain v2 server, finds or creates the session record, and guides first-time setup from bundled templates.",
   "license": "MIT",
   "author": "Huy Le",
