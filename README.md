@@ -122,8 +122,20 @@ bun test               # unit tests (fake Brain)
 bun run typecheck
 bun run check:publish  # published files: fails on IPs, user@host, owner names, entry IDs, or words in .publish-denylist
 bun run check:history  # the same over every tracked file of every commit
-npm publish            # prepublishOnly runs the tests, the typecheck and both checks first
 BRAIN_URL=https://brain.example.com bun scripts/probe.ts [--project p] [--session id] [--write]
 ```
 
-`.publish-denylist` (untracked) holds your own private words (machine names, hosts) for the publish check.
+`.publish-denylist` (untracked) holds your own private words (machine names, hosts) for the publish check. CI writes it from the repository secret `PUBLISH_DENYLIST`.
+
+## Releasing
+
+Releases are published by GitHub Actions (`.github/workflows/release.yml`) with npm trusted publishing: no token, no
+browser approval, and npm adds provenance. Bump `version` in `package.json` on `main`, then push a matching tag:
+
+```bash
+git tag v0.1.2 && git push origin v0.1.2
+```
+
+The workflow refuses a tag that doesn't match `package.json` or isn't on `main`, and skips a version already on npm.
+A tag with a `-` (`v0.2.0-rc.1`) publishes under the `next` dist-tag. `ci.yml` runs the tests and both checks on
+every push and pull request.
