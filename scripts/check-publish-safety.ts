@@ -23,6 +23,9 @@ const METADATA = "package.json"
 // Assembled at runtime so this file does not trip its own rule.
 const OWNER = "hu" + "ynle"
 const PACKAGE_NAME = new RegExp(`@${OWNER}/assistant\\b`, "g")
+/** Workflows may also name the repository itself (npm trusted publishing is bound to it). */
+const REPO_NAME = new RegExp(`\\b${OWNER}/assistant-agent\\b`, "g")
+const isWorkflow = (file: string) => file.startsWith(".github/workflows/")
 const OWNER_RULE = new RegExp(`${OWNER}|\\bhu${"y"}\\b`, "i")
 
 /** Words that are not entry IDs although they are 8 lowercase alphanumerics with a digit. */
@@ -32,7 +35,10 @@ export function scanText(text: string, opts: { file: string; scope: "prompt" | "
   const out: Finding[] = []
   const lines = text.split(/\r?\n/)
   lines.forEach((raw, i) => {
-    const line = opts.file === "README.md" ? raw.replace(PACKAGE_NAME, "") : raw
+    const line =
+      opts.file === "README.md" ? raw.replace(PACKAGE_NAME, "")
+      : isWorkflow(opts.file) ? raw.replace(PACKAGE_NAME, "").replace(REPO_NAME, "")
+      : raw
     const hit = (rule: string) => out.push({ file: opts.file, line: i + 1, rule, text: raw.trim().slice(0, 120) })
     if (/\b(?:\d{1,3}\.){3}\d{1,3}\b/.test(line)) hit("ipv4")
     if (/\b[a-z0-9._-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+\b/i.test(line)) hit("user-at-host")

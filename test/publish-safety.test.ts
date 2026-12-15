@@ -30,5 +30,10 @@ describe("publish safety", () => {
     expect(hits("const x = 'ab12cd34'", "source")).toEqual([]) // entry-ID rule is for prompt/templates only
     expect(scanText(`{ "package": "@${scope}/assistant" }`, { file: "README.md", scope: "source", deny: [] })).toEqual([])
     expect(scanText(`see ${scope}/some-repo`, { file: "README.md", scope: "source", deny: [] }).map((f) => f.rule)).toContain("owner-name")
+    // Workflows may name the package and its own repository (trusted publishing is tied to them), nothing else.
+    const wf = ".github/workflows/release.yml"
+    expect(scanText(`# publishes @${scope}/assistant from ${scope}/assistant-agent`, { file: wf, scope: "source", deny: [] })).toEqual([])
+    expect(scanText(`# see ${scope}/some-repo`, { file: wf, scope: "source", deny: [] }).map((f) => f.rule)).toContain("owner-name")
+    expect(scanText(`see ${scope}/assistant-agent`, { file: "src/x.ts", scope: "source", deny: [] }).map((f) => f.rule)).toContain("owner-name")
   })
 })
